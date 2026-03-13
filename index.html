@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>♡ Cute Calculator ♡</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 50%, #ffd6e8 100%);
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+        }
+        
+        /* Floating hearts background */
+        .hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float 8s infinite ease-in-out;
+            opacity: 0.3;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        
+        .calculator {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 25px;
+            box-shadow: 
+                0 20px 60px rgba(255, 105, 180, 0.3),
+                0 0 0 1px rgba(255, 255, 255, 0.8),
+                inset 0 0 30px rgba(255, 182, 193, 0.2);
+            width: 340px;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(10px);
+        }
+        
+        .calculator::before {
+            content: '♡';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 30px;
+            color: #ff69b4;
+            background: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+        }
+        
+        .display {
+            background: linear-gradient(145deg, #fff5f8 0%, #ffe8f0 100%);
+            border-radius: 20px;
+            padding: 25px 20px;
+            margin-bottom: 20px;
+            text-align: right;
+            min-height: 100px;
+            box-shadow: 
+                inset 0 2px 10px rgba(255, 105, 180, 0.1),
+                0 2px 10px rgba(255, 255, 255, 0.8);
+            border: 2px solid rgba(255, 182, 193, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .display::after {
+            content: '♡';
+            position: absolute;
+            bottom: 5px;
+            left: 10px;
+            font-size: 12px;
+            color: rgba(255, 105, 180, 0.3);
+        }
+        
+        #display {
+            color: #ff1493;
+            font-size: 2.5em;
+            font-weight: 700;
+            font-family: 'Quicksand', sans-serif;
+            text-shadow: 0 0 10px rgba(255, 20, 147, 0.2);
+            letter-spacing: 1px;
+        }
+        
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+        
+        button {
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 1.3em;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        button:active::before {
+            width: 100px;
+            height: 100px;
+        }
+        
+        button:hover {
+            transform: scale(1.1) rotate(3deg);
+            box-shadow: 0 5px 20px rgba(255, 105, 180, 0.4);
+        }
+        
+        button:active {
+            transform: scale(0.95);
+        }
+        
+        .num {
+            background: linear-gradient(145deg, #fff0f5 0%, #ffe4ec 100%);
+            color: #ff1493;
+            box-shadow: 
+                0 4px 15px rgba(255, 20, 147, 0.15),
+                0 0 0 1px rgba(255, 182, 193, 0.3);
+        }
+        
+        .num:hover {
+            background: linear-gradient(145deg, #ffe4ec 0%, #ffd9e6 100%);
+        }
+        
+        .op {
+            background: linear-gradient(145deg, #ff69b4 0%, #ff1493 100%);
+            color: #fff;
+            box-shadow: 
+                0 4px 15px rgba(255, 20, 147, 0.4),
+                0 0 0 1px rgba(255, 105, 180, 0.5);
+        }
+        
+        .op:hover {
+            background: linear-gradient(145deg, #ff1493 0%, #ff0066 100%);
+            box-shadow: 0 6px 25px rgba(255, 20, 147, 0.5);
+        }
+        
+        .clear {
+            background: linear-gradient(145deg, #ffc0cb 0%, #ffb6c1 100%);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(255, 182, 193, 0.4);
+        }
+        
+        .clear:hover {
+            background: linear-gradient(145deg, #ffb6c1 0%, #ff69b4 100%);
+        }
+        
+        .equal {
+            background: linear-gradient(145deg, #ff1493 0%, #ff0066 100%);
+            color: #fff;
+            grid-column: span 2;
+            border-radius: 30px;
+            width: 100%;
+            font-size: 1.5em;
+            box-shadow: 
+                0 4px 20px rgba(255, 20, 147, 0.5),
+                0 0 0 2px rgba(255, 105, 180, 0.3);
+        }
+        
+        .equal:hover {
+            background: linear-gradient(145deg, #ff0066 0%, #ff1493 100%);
+            box-shadow: 0 6px 30px rgba(255, 20, 147, 0.6);
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        
+        .zero {
+            grid-column: span 2;
+            border-radius: 30px;
+            width: 100%;
+        }
+        
+        /* Secret message styling */
+        .secret {
+            color: #ff1493 !important;
+            font-family: 'Pacifico', cursive !important;
+            font-size: 1.8em !important;
+            text-shadow: 
+                2px 2px 4px rgba(255, 20, 147, 0.3),
+                0 0 20px rgba(255, 105, 180, 0.5) !important;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 2px 2px 4px rgba(255, 20, 147, 0.3), 0 0 20px rgba(255, 105, 180, 0.5); }
+            to { text-shadow: 2px 2px 4px rgba(255, 20, 147, 0.5), 0 0 30px rgba(255, 105, 180, 0.8), 0 0 40px rgba(255, 20, 147, 0.4); }
+        }
+        
+        /* Click effect hearts */
+        .click-heart {
+            position: absolute;
+            pointer-events: none;
+            animation: heartFloat 1s ease-out forwards;
+            font-size: 20px;
+            z-index: 100;
+        }
+        
+        @keyframes heartFloat {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-50px) scale(1.5); opacity: 0; }
+        }
+        
+        .title {
+            text-align: center;
+            color: #ff69b4;
+            font-family: 'Pacifico', cursive;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    
+    <div class="calculator">
+        <div class="title">~ Sweet Calc ~</div>
+        <div class="display">
+            <div id="display">0</div>
+        </div>
+        <div class="buttons">
+            <button class="clear" onclick="clearAll(event)">AC</button>
+            <button class="clear" onclick="del(event)">⌫</button>
+            <button class="op" onclick="setOp('%', event)">%</button>
+            <button class="op" onclick="setOp('/', event)">÷</button>
+            
+            <button class="num" onclick="addNum('7', event)">7</button>
+            <button class="num" onclick="addNum('8', event)">8</button>
+            <button class="num" onclick="addNum('9', event)">9</button>
+            <button class="op" onclick="setOp('*', event)">×</button>
+            
+            <button class="num" onclick="addNum('4', event)">4</button>
+            <button class="num" onclick="addNum('5', event)">5</button>
+            <button class="num" onclick="addNum('6', event)">6</button>
+            <button class="op" onclick="setOp('-', event)">−</button>
+            
+            <button class="num" onclick="addNum('1', event)">1</button>
+            <button class="num" onclick="addNum('2', event)">2</button>
+            <button class="num" onclick="addNum('3', event)">3</button>
+            <button class="op" onclick="setOp('+', event)">+</button>
+            
+            <button class="num zero" onclick="addNum('0', event)">0</button>
+            <button class="num" onclick="addNum('.', event)">.</button>
+            <button class="equal" onclick="equals(event)">= ♡</button>
+        </div>
+    </div>
+
+    <script>
+        let current = '0';
+        let first = null;
+        let op = null;
+        let wait = false;
+        const display = document.getElementById('display');
+        const heartsContainer = document.getElementById('hearts');
+        
+        const secrets = {
+            '143': 'I Love You <3',
+            '999': 'I miss you so much'
+        };
+        
+        // Create floating background hearts
+        function createBackgroundHearts() {
+            const heartSymbols = ['♡', '♥', '💕', '💖', '💗', '💓', '💝'];
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 8 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heart.style.color = `rgba(255, ${Math.floor(Math.random() * 50 + 100)}, ${Math.floor(Math.random() * 50 + 150)}, 0.4)`;
+                heartsContainer.appendChild(heart);
+            }
+        }
+        createBackgroundHearts();
+        
+        // Create click heart effect
+        function createHeart(x, y) {
+            const heart = document.createElement('div');
+            heart.className = 'click-heart';
+            heart.textContent = ['♡', '♥', '💕', '💖'][Math.floor(Math.random() * 4)];
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            heart.style.color = '#ff69b4';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 1000);
+        }
+        
+        function update() {
+            display.textContent = current;
+        }
+        
+        function clearAll(e) {
+            if (e) createHeart(e.clientX, e.clientY);
+            current = '0';
+            first = null;
+            op = null;
+            wait = false;
+            display.classList.remove('secret');
+            update();
+        }
+        
+        function del(e) {
+            if (e) createHeart(e.clientX, e.clientY);
+            current = current.length > 1 ? current.slice(0,-1) : '0';
+            display.classList.remove('secret');
+            update();
+        }
+        
+        function addNum(n, e) {
+            if (e) createHeart(e.clientX, e.clientY);
+            display.classList.remove('secret');
+            if (wait) {
+                current = n;
+                wait = false;
+            } else {
+                current = current === '0' && n !== '.' ? n : current + n;
+            }
+            update();
+        }
+        
+        function setOp(o, e) {
+            if (e) createHeart(e.clientX, e.clientY);
+            display.classList.remove('secret');
+            if (op && wait) {
+                op = o;
+                return;
+            }
+            first = parseFloat(current);
+            op = o;
+            wait = true;
+        }
+        
+        function calc() {
+            const second = parseFloat(current);
+            switch(op) {
+                case '+': return first + second;
+                case '-': return first - second;
+                case '*': return first * second;
+                case '/': return first / second;
+                case '%': return first % second;
+                default: return second;
+            }
+        }
+        
+        function equals(e) {
+            if (e) {
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => {
+                        createHeart(
+                            e.clientX + (Math.random() - 0.5) * 50,
+                            e.clientY + (Math.random() - 0.5) * 50
+                        );
+                    }, i * 100);
+                }
+            }
+            
+            if (!op || wait) {
+                if (secrets[current]) {
+                    display.textContent = secrets[current];
+                    display.classList.add('secret');
+                }
+                return;
+            }
+            
+            const result = String(calc());
+            if (secrets[result]) {
+                display.textContent = secrets[result];
+                display.classList.add('secret');
+            } else {
+                current = result;
+                display.classList.remove('secret');
+                update();
+            }
+            first = null;
+            op = null;
+            wait = false;
+        }
+        
+        // Keyboard support
+        document.addEventListener('keydown', (e) => {
+            if (e.key >= '0' && e.key <= '9') addNum(e.key);
+            if (e.key === '.') addNum('.');
+            if (e.key === '+') setOp('+');
+            if (e.key === '-') setOp('-');
+            if (e.key === '*') setOp('*');
+            if (e.key === '/') setOp('/');
+            if (e.key === 'Enter' || e.key === '=') equals();
+            if (e.key === 'Escape') clearAll();
+            if (e.key === 'Backspace') del();
+        });
+    </script>
+</body>
+</html>
